@@ -14,7 +14,11 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
       - run: npm test
+      - run: python python/test_reference.py
       - run: npm run native
       - run: node bench/reference.cjs > benchmark.json
       - uses: actions/upload-artifact@v4

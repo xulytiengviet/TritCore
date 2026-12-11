@@ -22,3 +22,8 @@ if(NODE_EXE)
 endif()
 install(TARGETS tritcore tc_probe RUNTIME DESTINATION bin LIBRARY DESTINATION lib ARCHIVE DESTINATION lib)
 install(FILES native/include/tritcore.h DESTINATION include)
+
+find_package(Python3 COMPONENTS Interpreter QUIET)
+if(Python3_Interpreter_FOUND)
+ add_test(NAME python_native COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/python/test_reference.py $<TARGET_FILE:tritcore>)
+endif()

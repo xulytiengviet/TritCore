@@ -49,3 +49,7 @@ Không có tuyên bố bằng độc quyền đã cấp hoặc bắt buộc LLM 
 - CLI encode/restore: node cli.cjs encode|restore converter.cjs sha256 input output.
 - BitNet baseline: node cli.cjs bitnet-baseline /local/BitNet /local/model.gguf "Tôi yêu tiếng Việt". Cần BitNet cài sẵn và quyền dùng model; cầu nối chạy Unicode gốc, không phải native TABI integration.
 - [ABI v1](docs/ABI-V1.md) · [Release gates](docs/RELEASE-GATES.md).
+
+## LLS research SDK
+
+TCM1 signed encrypted model package, Python ctypes C ABI, deterministic five-profile word-classification experiment and explicit dataset rights gate. See [LLS research](docs/LLS-RESEARCH.md). No generative checkpoint included.
