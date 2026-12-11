@@ -4,7 +4,7 @@
 
 Một lõi biểu diễn tiếng Việt khả nghịch và phép chiếu tham chiếu trực tiếp từ
 Base27/Trit đến vùng tính toán. Năm profile: TRIT, INT4, INT8, FP16, FP32.
-Phiên bản 0.1.0 — research reference, không phải BitNet native backend.
+Phiên bản 1.0.0-rc.1 — research release candidate; C++ scalar native, chưa có BitNet native backend.
 
 ## Chạy
 
@@ -38,3 +38,14 @@ tổng hợp, không phải kết quả đo trên corpus tiếng Việt.
 Xem [TABI](docs/TABI.md), [upstream](THIRD_PARTY.md), [license](LICENSE).
 CVNSS4.0 gốc: Kiều Trường Lâm và Trần Tư Bình. Long Ngo phát triển TritCore.
 Không có tuyên bố bằng độc quyền đã cấp hoặc bắt buộc LLM dùng TritCore.
+
+## v1.0 RC1
+
+- TCB1: định dạng nhị phân TABI, hash profile và payload, metadata thưa.
+- TCW1: gói trọng số năm profile, kiểm tra định dạng và toàn vẹn.
+- C++17 C ABI, phép chiếu trực tiếp trên packed Base27; đối chiếu JS/native.
+- SDK: require('./src/sdk.cjs'); CLI: node cli.cjs version.
+- Native: npm run native (CMake + C++17 compiler).
+- CLI encode/restore: node cli.cjs encode|restore converter.cjs sha256 input output.
+- BitNet baseline: node cli.cjs bitnet-baseline /local/BitNet /local/model.gguf "Tôi yêu tiếng Việt". Cần BitNet cài sẵn và quyền dùng model; cầu nối chạy Unicode gốc, không phải native TABI integration.
+- [ABI v1](docs/ABI-V1.md) · [Release gates](docs/RELEASE-GATES.md).

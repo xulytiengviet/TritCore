@@ -1,6 +1,6 @@
 {
   "name": "@xulytiengviet/tritcore",
-  "version": "0.1.0",
+  "version": "1.0.0-rc.1",
   "private": true,
   "description": "CVNSS4.0 multi-precision research core",
   "author": "Long Ngo",
@@ -8,10 +8,14 @@
   "engines": {
     "node": ">=22"
   },
-  "main": "src/core.cjs",
+  "main": "src/sdk.cjs",
+  "bin": {
+    "tritcore": "cli.cjs"
+  },
   "scripts": {
-    "test": "node test/core.cjs && node test/protection.cjs",
+    "test": "node test/core.cjs && node test/protection.cjs && node test/wire.cjs",
     "integration": "node test/integration.cjs",
-    "benchmark": "node bench/reference.cjs"
+    "benchmark": "node bench/reference.cjs",
+    "native": "cmake -S . -B build && cmake --build build --config Release && ctest --test-dir build -C Release --output-on-failure"
   }
 }

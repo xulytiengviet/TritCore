@@ -1,4 +1,4 @@
-name: TritCore reference CI
+name: TritCore cross-platform conformance
 on: [push, pull_request]
 permissions:
   contents: read
@@ -15,4 +15,9 @@ jobs:
         with:
           node-version: '22'
       - run: npm test
-      - run: npm run benchmark
+      - run: npm run native
+      - run: node bench/reference.cjs > benchmark.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: benchmark-${{ matrix.os }}
+          path: benchmark.json
