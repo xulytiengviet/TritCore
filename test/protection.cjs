@@ -1,0 +1,11 @@
+'use strict';
+const assert=require('node:assert/strict'),c=require('node:crypto'),{seal,open}=require('../src/protection.cjs');
+const {privateKey,publicKey}=c.generateKeyPairSync('ed25519'),key=c.randomBytes(32),profile='a'.repeat(64),m={version:1,publisher:'Long Ngo',license:'TritCore-Academic-NC-1.0',model:'fixture',precision:'trit',profile};
+const p=seal(Buffer.from('fixture'),m,key,privateKey);
+assert.equal(open(p,key,publicKey,profile).toString(),'fixture');
+assert.throws(()=>open(p,c.randomBytes(32),publicKey,profile));
+assert.throws(()=>open(p,key,publicKey,'b'.repeat(64)));
+assert.throws(()=>open({...p,body:Buffer.from('tamper')},key,publicKey,profile));
+assert.throws(()=>open({...p,manifest:{...m,precision:'fp32'}},key,publicKey,profile));
+assert.throws(()=>open(p,key,c.generateKeyPairSync('ed25519').publicKey,profile));
+console.log('Protection assertions passed: 6');

@@ -1,0 +1,17 @@
+{
+  "name": "@xulytiengviet/tritcore",
+  "version": "0.1.0",
+  "private": true,
+  "description": "CVNSS4.0 multi-precision research core",
+  "author": "Long Ngo",
+  "license": "SEE LICENSE IN LICENSE",
+  "engines": {
+    "node": ">=22"
+  },
+  "main": "src/core.cjs",
+  "scripts": {
+    "test": "node test/core.cjs && node test/protection.cjs",
+    "integration": "node test/integration.cjs",
+    "benchmark": "node bench/reference.cjs"
+  }
+}
