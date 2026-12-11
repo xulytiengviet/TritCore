@@ -1,6 +1,6 @@
 {
   "name": "@xulytiengviet/tritcore",
-  "version": "1.0.0-rc.1",
+  "version": "1.0.0",
   "private": true,
   "description": "CVNSS4.0 multi-precision research core",
   "author": "Long Ngo",

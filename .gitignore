@@ -7,3 +7,5 @@ licensed/
 *.enc
 *.gguf
 .env
+__pycache__/
+*.tcw

@@ -44,6 +44,7 @@ def quantize(w, mode):
             for i,x in enumerate(q): data[i//k]|=((x+1) if mode=="trit" else (x&15))<<((i%k)*(8//k))
             data=bytes(data)
     else:
+        if mode=="fp16" and max(abs(x) for x in w)>65504: raise ValueError("FP16 overflow")
         data=struct.pack("<"+("e" if mode=="fp16" else "f")*len(w),*w)
     return (mode,len(w),scale,data)
 
@@ -98,3 +99,19 @@ class Native:
         status=self.lib.tc_project(MODES.index(mode),w,len(data),n,scale,p,len(packed),symbols,ordinal,width,C.byref(out))
         if status: raise ValueError("native status "+str(status))
         return out.value
+
+
+def unpack_rows(blob):
+    if len(blob)<44 or len(blob)>64*1024*1024+44 or blob[:4]!=b"TCW1": raise ValueError("row frame")
+    count,n=struct.unpack_from("<II",blob,4)
+    payload=blob[44:]
+    if not 0<count<=65536 or n!=len(payload) or count*17>n or hashlib.sha256(payload).digest()!=blob[12:44]: raise ValueError("row integrity")
+    rows=[]; i=0
+    while i<n:
+        if len(rows)>=count or i+17>n: raise ValueError("row header")
+        mode,dim,scale,size=struct.unpack_from("<BIdI",payload,i);i+=17
+        if mode>=len(MODES) or i+size>n: raise ValueError("row fields")
+        row=(MODES[mode],dim,scale,payload[i:i+size]);i+=size
+        row_values(row);rows.append(row)
+    if len(rows)!=count: raise ValueError("row count")
+    return rows

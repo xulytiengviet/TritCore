@@ -4,7 +4,7 @@
 
 Một lõi biểu diễn tiếng Việt khả nghịch và phép chiếu tham chiếu trực tiếp từ
 Base27/Trit đến vùng tính toán. Năm profile: TRIT, INT4, INT8, FP16, FP32.
-Phiên bản 1.0.0-rc.1 — research release candidate; C++ scalar native, chưa có BitNet native backend.
+Phiên bản 1.0.0 — Research Edition; C++ scalar native, chưa có BitNet native backend.
 
 ## Chạy
 
@@ -39,7 +39,7 @@ Xem [TABI](docs/TABI.md), [upstream](THIRD_PARTY.md), [license](LICENSE).
 CVNSS4.0 gốc: Kiều Trường Lâm và Trần Tư Bình. Long Ngo phát triển TritCore.
 Không có tuyên bố bằng độc quyền đã cấp hoặc bắt buộc LLM dùng TritCore.
 
-## v1.0 RC1
+## v1.0 Research Edition
 
 - TCB1: định dạng nhị phân TABI, hash profile và payload, metadata thưa.
 - TCW1: gói trọng số năm profile, kiểm tra định dạng và toàn vẹn.
@@ -53,3 +53,6 @@ Không có tuyên bố bằng độc quyền đã cấp hoặc bắt buộc LLM 
 ## LLS research SDK
 
 TCM1 signed encrypted model package, Python ctypes C ABI, deterministic five-profile word-classification experiment and explicit dataset rights gate. See [LLS research](docs/LLS-RESEARCH.md). No generative checkpoint included.
+
+### Release scope
+Research v1.0 is the tested scalar reference SDK, not a production LLM or BitNet native integration. See [evidence](docs/EVIDENCE.md). Python reference rows now match native projection width directly.

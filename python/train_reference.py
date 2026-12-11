@@ -18,7 +18,7 @@ def fit(data,epochs=20,seed=20261211):
         key=(tuple(r["p"]),r["n"],r["r"])
         if key in seen: raise ValueError("duplicate encoded feature across dataset")
         seen.add(key)
-        pair=(features(r["p"],r["n"],r["r"])+[1],labels.index(r["label"]))
+        pair=(features(r["p"],r["n"],r["r"]),labels.index(r["label"]))
         (train if r["split"]=="train" else test).append(pair)
     if not train or not test: raise ValueError("train and test required")
     w=[[0.0]*len(train[0][0]) for _ in labels]
